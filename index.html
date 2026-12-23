@@ -494,111 +494,18 @@ html.gl-on #globe{display:none}
   .about-lead .w{opacity:1}
   .noise{display:none}
 }
-/* ---------- team ---------- */
-.team-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  gap:24px;
-}
-.team-card{
-  position:relative;
-  border-radius:20px;
-  border:1px solid var(--line-2);
-  background:rgba(10,15,26,.55);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  overflow:hidden;
-  padding:28px 24px 24px;
-  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s;
-  cursor:default;
-  isolation:isolate;
-}
-.team-card::before{
-  content:"";
-  position:absolute;
-  inset:-1px;
-  border-radius:inherit;
-  background:conic-gradient(from var(--angle,0deg),transparent 60%,var(--accent-col,var(--cyan)) 80%,transparent 100%);
-  z-index:-1;
-  opacity:0;
-  transition:opacity .5s;
-}
-.team-card:hover::before{opacity:1;animation:spin-border 2.4s linear infinite}
-@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-@keyframes spin-border{to{--angle:360deg}}
-.team-card:hover{
-  transform:translateY(-8px) scale(1.015);
-  box-shadow:0 32px 64px -20px rgba(0,0,0,.7),0 0 60px -20px var(--accent-col,var(--cyan));
-  border-color:transparent;
-}
-.team-card .tc-glow{
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  background:radial-gradient(circle at 50% 0%,var(--accent-col,var(--cyan)) 0%,transparent 65%);
-  opacity:0;
-  transition:opacity .5s;
-  pointer-events:none;
-  mix-blend-mode:screen;
-}
-.team-card:hover .tc-glow{opacity:.08}
-.tc-avatar{
-  width:72px;height:72px;
-  border-radius:50%;
-  margin-bottom:16px;
-  border:2px solid var(--line-2);
-  display:grid;place-items:center;
-  font-size:28px;
-  background:var(--panel-solid);
-  position:relative;
-  overflow:hidden;
-  transition:border-color .4s,box-shadow .4s;
-}
-.team-card:hover .tc-avatar{
-  border-color:var(--accent-col,var(--cyan));
-  box-shadow:0 0 24px -4px var(--accent-col,var(--cyan));
-}
-.tc-avatar .scan-v{
-  position:absolute;top:-100%;left:0;right:0;height:40%;
-  background:linear-gradient(to bottom,transparent,rgba(94,242,255,.22),transparent);
-  animation:scan-v 2.8s ease-in-out infinite;
-}
-@keyframes scan-v{0%{top:-40%}100%{top:140%}}
-.tc-role-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  padding:4px 10px;border-radius:999px;
-  border:1px solid var(--accent-col,var(--cyan));
-  color:var(--accent-col,var(--cyan));
-  background:rgba(94,242,255,.06);
-  margin-bottom:12px;
-}
-.tc-role-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-col,var(--cyan));animation:ping 2s infinite}
-.tc-name{font-size:19px;font-weight:600;letter-spacing:-.025em;margin-bottom:4px}
-.tc-title{font-size:13px;color:var(--muted);margin-bottom:16px;font-family:var(--f-mono)}
-.tc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.tc-tag{font-family:var(--f-mono);font-size:10px;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--dim)}
-.tc-stat-row{display:flex;gap:16px;padding-top:16px;border-top:1px solid var(--line)}
-.tc-stat{flex:1}
-.tc-stat .n{font-family:var(--f-mono);font-size:18px;font-weight:600;color:var(--text);letter-spacing:-.02em}
-.tc-stat .l{font-family:var(--f-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin-top:2px}
-.tc-links{position:absolute;top:20px;right:20px;display:flex;gap:8px}
-.tc-link{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);color:var(--muted);transition:color .3s,border-color .3s,background .3s}
-.tc-link:hover{color:var(--accent-col,var(--cyan));border-color:var(--accent-col,var(--cyan));background:rgba(94,242,255,.08)}
-.tc-link svg{width:13px;height:13px}
-/* data-v animation countdown pip */
-.tc-id{
-  position:absolute;bottom:0;left:0;right:0;
-  font-family:var(--f-mono);font-size:9px;letter-spacing:.16em;
-  color:var(--dim);text-align:center;
-  padding:8px;
-  border-top:1px solid var(--line);
-  background:rgba(5,7,13,.4);
-  opacity:0;transition:opacity .4s;
-}
-.team-card:hover .tc-id{opacity:1}
-
-@media(max-width:600px){.team-grid{grid-template-columns:1fr}}
+/* ---------- link graph ---------- */
+.graph-box{height:clamp(500px,76vh,740px);border-radius:24px;
+  background:radial-gradient(circle,rgba(140,170,220,.13) 1px,transparent 1.4px) 0 0/28px 28px,radial-gradient(ellipse at 50% 46%,rgba(94,242,255,.09),transparent 62%),var(--panel)}
+.graph-box canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.graph-bar,.graph-key{position:absolute;left:0;right:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px 22px;padding:15px 22px;font-family:var(--f-mono);font-size:11px;pointer-events:none}
+.graph-bar{top:0;justify-content:space-between;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line)}
+.graph-bar i{display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:blink 1.6s infinite}
+.graph-bar b{color:var(--cyan);font-weight:500}
+.graph-key{bottom:0;color:var(--muted)}
+.graph-key i{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+@media(max-width:760px){.hero-name{font-size:min(12vw,calc((100vw - 2 * var(--gutter)) / 7.6))}}   /* phones: the name fills the width */
+.hud::before{content:"";position:absolute;inset:-46px 0 -22px;z-index:-1;background:linear-gradient(transparent,rgba(5,7,13,.9) 70%)}   /* keeps the HUD readable over page text */
 </style>
 </head>
 <body>
@@ -643,7 +550,7 @@ html.gl-on #globe{display:none}
       <a href="#work">Case Files</a>
       <a href="#journey">Journey</a>
       <a href="#certs">Credentials</a>
-      <a href="#team">Team</a>
+      <a href="#graph">Graph</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-cta"><span class="live-dot"></span><span id="clock">IST --:--:--</span></div>
@@ -656,7 +563,7 @@ html.gl-on #globe{display:none}
   <a href="#work"><span>03</span>Case Files</a>
   <a href="#journey"><span>04</span>Journey</a>
   <a href="#certs"><span>05</span>Credentials</a>
-  <a href="#team"><span>06</span>Team</a>
+  <a href="#graph"><span>06</span>Graph</a>
   <a href="#contact"><span>07</span>Contact</a>
 </div>
 
@@ -803,17 +710,21 @@ html.gl-on #globe{display:none}
   </div>
 </section>
 
-<!-- ============ TEAM ============ -->
-<section id="team" class="block">
+<!-- ============ LINK GRAPH ============ -->
+<section id="graph" class="block">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-label">06 — Strike Team</div>
-        <h2 class="sec-title"><span class="ln"><span>The</span></span><span class="ln"><span><span class="serif grad-text">operators.</span></span></span></h2>
+        <div class="sec-label">06 — Link Analysis</div>
+        <h2 class="sec-title"><span class="ln"><span>Profile,</span></span><span class="ln"><span><span class="serif grad-text">mapped.</span></span></span></h2>
       </div>
-      <p class="sec-aside">The crew behind the ops — elite specialists in every layer of the cyber kill-chain.</p>
+      <p class="sec-aside">My profile as the entity graph my own pipeline would build — every node is real. Hover to trace links, drag to rearrange, click to jump.</p>
     </div>
-    <div class="team-grid" id="team-grid"></div>
+    <div class="graph-box glass">
+      <div class="graph-bar"><span><i></i>entity-graph — <b>live</b></span><span id="graph-count"></span></div>
+      <canvas id="link-graph" role="img" aria-label="Link graph connecting Aaditya to his education, projects, tools and certifications. The same information is listed in the other sections."></canvas>
+      <div class="graph-key"><span style="color:var(--cyan)"><i></i>Projects</span><span style="color:#b9a8ff"><i></i>Education &amp; work</span><span style="color:var(--mint)"><i></i>Certifications</span><span><i></i>Tools</span></div>
+    </div>
   </div>
 </section>
 
@@ -837,7 +748,7 @@ html.gl-on #globe{display:none}
         </div>
       </div>
       <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>secure-channel — AES-256</span></div>
+        <div class="term-bar"><i></i><i></i><i></i><span>compose — opens your mail app</span></div>
         <form class="term-body" id="contact-form" novalidate>
           <div class="field"><label for="cf-name">whoami</label><input id="cf-name" name="name" autocomplete="name" placeholder="Your name" required /></div>
           <div class="field"><label for="cf-email">echo $EMAIL</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" required /></div>
@@ -865,7 +776,7 @@ html.gl-on #globe{display:none}
       <nav class="foot-nav" aria-label="Footer">
         <a href="#about">About</a><a href="#work">Case Files</a>
         <a href="#skills">Arsenal</a><a href="#journey">Journey</a>
-        <a href="#certs">Credentials</a><a href="#team">Team</a><a href="#contact">Contact</a>
+        <a href="#certs">Credentials</a><a href="#graph">Graph</a><a href="#contact">Contact</a>
       </nav>
       <div class="foot-social">
         <a href="https://www.linkedin.com/in/aaditya-chaudhari-20324a240" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
@@ -918,7 +829,7 @@ const ICONS = {
 };
 
 const SKILLS = [
-  { icon:"ai", title:"AI & Intelligence", desc:"Agentic AI, local LLMs, semantic search and knowledge extraction for security workflows.", tags:["Ollama / LLMs","RAG","Semantic Search","GLiNER"] },
+  { icon:"ai", title:"AI & Intelligence", desc:"Agentic AI, local LLMs, semantic search and knowledge extraction for security workflows.", tags:["Ollama / LLMs","RAG","Semantic Search","Entity Extraction"] },
   { icon:"osint", title:"OSINT & Threat Intel", desc:"Automated intelligence collection and enrichment from open and dark-web sources.", tags:["OSINT","Threat Intelligence","Crawling","Playwright"] },
   { icon:"shield", title:"Security Core", desc:"Network security, ethical hacking, cryptography and incident response.", tags:["Network Security","Ethical Hacking","Cryptography"] },
   { icon:"forensic", title:"Forensics & Analysis", desc:"Digital forensics, malware analysis and computer vision.", tags:["Digital Forensics","Malware Analysis","OpenCV"] },
@@ -1026,6 +937,10 @@ function render() {
       return `<span class="ch"${col}>${c}</span>`;
     }).join("");
   });
+
+  // the gradient on the name keeps flowing
+  const gch = $$("[data-grad] .ch");
+  if (!REDUCED && GSAP_OK) gsap.ticker.add(t => gch.forEach((c, i) => { const u = (i / (gch.length - 1) + t * .14) % 2; c.style.color = `rgb(${gradAt(u > 1 ? 2 - u : u).join(",")})`; }));
 
   // about lead words
   const lead = $("#about-lead");
@@ -1309,6 +1224,15 @@ function initGL() {
       }
       for (;;) { const y = 1.3 - R() * 3.05, x = (R() * 2 - 1) * 1.2; if (Math.abs(x) < shieldW(y)) return [x, y, gauss() * .03]; }
     },
+    network: (() => {   // a constellation of linked nodes, for the link-graph section
+      const K = 16, nodes = Array.from({ length: K }, (_, k) => { const y = 1 - 2 * (k + .5) / K, r = Math.sqrt(1 - y * y); return [Math.cos(golden * k) * r * 2.3, y * 1.5, Math.sin(golden * k) * r * 1.2]; });
+      const links = []; nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1.8) links.push([a, b]); }));
+      return () => {
+        if (R() < .4) { const n = nodes[R() * K | 0]; return [n[0] + gauss() * .1, n[1] + gauss() * .1, n[2] + gauss() * .1]; }
+        const [a, b] = links[R() * links.length | 0], t = R();
+        return [a[0] + (b[0] - a[0]) * t + gauss() * .012, a[1] + (b[1] - a[1]) * t + gauss() * .012, a[2] + (b[2] - a[2]) * t + gauss() * .012];
+      };
+    })(),
     galaxy: (i) => {
       if (R() < .14) return rotX([gauss() * .35, gauss() * .25, gauss() * .35], .95);
       const r = Math.pow(R(), 1.5) * 3.1, ang = (i % 3) * TAU / 3 + r * 1.7 + gauss() * .32 / (r * .5 + .35);
@@ -1372,13 +1296,56 @@ function initGL() {
   const group = new THREE.Group();
   group.add(pts); scene.add(group);
 
+  /* threat arcs — comets crossing the hero globe, most of them through one hub */
+  const ARCS = MOBILE ? 8 : 16, SEG = 130, arcPos = new Float32Array(ARCS * SEG * 3), arcA = new Float32Array(ARCS * SEG);
+  const arcGeo = new THREE.BufferGeometry();
+  arcGeo.setAttribute("position", new THREE.BufferAttribute(arcPos, 3));
+  arcGeo.setAttribute("aA", new THREE.BufferAttribute(arcA, 1));
+  const arcU = { uShow: { value: 0 }, uSize: { value: (MOBILE ? 5 : 7) * renderer.getPixelRatio() } };
+  const arcPts = new THREE.Points(arcGeo, new THREE.ShaderMaterial({
+    uniforms: arcU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float aA; uniform float uSize; varying float vA;
+      void main(){ vA = aA; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = uSize * (.3 + aA) * (7. / -mv.z); }`,
+    fragmentShader: `uniform float uShow; varying float vA;
+      void main(){ float d = length(gl_PointCoord - .5); vec3 c = mix(vec3(.37, .95, 1.), vec3(1., .3, .43), smoothstep(.6, 1., vA));
+        gl_FragColor = vec4(c * 1.5, smoothstep(.5, 0., d) * vA * uShow); }`,
+  }));
+  arcPts.frustumCulled = false; pts.add(arcPts);   // child of the globe, so the arcs turn with it
+  const onSphere = () => { const y = R() * 1.7 - .85, r = Math.sqrt(1 - y * y), a = R() * TAU; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); };
+  const hub = new THREE.Vector3(.35, .3, .88).normalize(), arcs = [];
+  function spawnArc(k, t) {
+    let a, b, ang;
+    do { a = R() < .65 ? hub.clone() : onSphere(); b = onSphere(); ang = a.angleTo(b); } while (ang < .5 || ang > 2.4);
+    if (R() < .5) [a, b] = [b, a];
+    for (let i = 0; i < SEG; i++) {
+      const u = i / (SEG - 1), q = a.clone().lerp(b, u).normalize().multiplyScalar(1.55 * (1 + Math.sin(u * Math.PI) * ang * .17));
+      arcPos[(k * SEG + i) * 3] = q.x; arcPos[(k * SEG + i) * 3 + 1] = q.y; arcPos[(k * SEG + i) * 3 + 2] = q.z;
+    }
+    arcGeo.attributes.position.needsUpdate = true;
+    arcs[k] = { t, sp: .3 + R() * .28 };
+  }
+  for (let k = 0; k < ARCS; k++) spawnArc(k, -R() * 3);
+  function stepArcs(dt) {
+    arcs.forEach((arc, k) => {
+      if ((arc.t += dt * arc.sp) > 1.9) spawnArc(k, 0), arc = arcs[k];
+      for (let i = 0; i < SEG; i++) {
+        const d = arc.t - i / (SEG - 1);                                    // the head is where d = 0, the tail trails behind it
+        let al = Math.max(d >= 0 && d < .7 ? (1 - d / .7) ** 2 : 0, .14 * Math.max(0, Math.min(1, arc.t * 4, (1.9 - arc.t) * 4)));   // comet, over a faint full path
+        if (arc.t > 0 && (i === 0 || i === SEG - 1)) al = Math.max(al, i && arc.t > 1 && arc.t < 1.3 ? 1 : .5);   // endpoints stay lit; the target flashes on impact
+        arcA[k * SEG + i] = al;
+      }
+    });
+    arcGeo.attributes.aA.needsUpdate = true;
+  }
+
   const SCENES = {
     hero:    { s: "globe",       x: MOBILE ? 0 : 2.15, y: MOBILE ? 1.15 : 0, sc: MOBILE ? .72 : 1,   op: MOBILE ? .75 : 1 },
-    about:   { s: "fingerprint", x: MOBILE ? 0 : 2.6,  y: 0,                 sc: MOBILE ? .7 : .95,  op: .36 },
-    skills:  { s: "knot",        x: 0,                 y: 0,                 sc: MOBILE ? .6 : 1,    op: .38 },
-    work:    { s: "lock",        x: 0,                 y: .1,                sc: MOBILE ? .75 : 1.35, op: .3 },
-    journey: { s: "helix",       x: 0,                 y: 0,                 sc: MOBILE ? .55 : 1.1, op: .3 },
-    certs:   { s: "shield",      x: 0,                 y: 0,                 sc: MOBILE ? .75 : 1.2, op: .35 },
+    about:   { s: "fingerprint", x: MOBILE ? 0 : 2.6,  y: 0,                 sc: MOBILE ? .7 : .95,  op: .44 },
+    skills:  { s: "knot",        x: 0,                 y: 0,                 sc: MOBILE ? .6 : 1,    op: .44 },
+    work:    { s: "lock",        x: 0,                 y: .1,                sc: MOBILE ? .75 : 1.35, op: .32 },
+    journey: { s: "helix",       x: 0,                 y: 0,                 sc: MOBILE ? .55 : 1.1, op: .38 },
+    certs:   { s: "shield",      x: 0,                 y: 0,                 sc: MOBILE ? .75 : 1.2, op: .42 },
+    graph:   { s: "network",     x: 0,                 y: 0,                 sc: MOBILE ? .6 : 1.3,  op: .34 },
     contact: { s: "galaxy",      x: MOBILE ? 0 : 2.3,  y: MOBILE ? -.6 : 0,  sc: MOBILE ? .7 : 1,    op: .6 },
   };
   let current = "globe";
@@ -1404,10 +1371,12 @@ function initGL() {
     gsap.to(group.position, { x: c.x, y: c.y, duration: 1.8, ease: "power3.inOut", overwrite: true });
     gsap.to(group.scale, { x: c.sc, y: c.sc, z: c.sc, duration: 1.8, ease: "power3.inOut", overwrite: true });
     gsap.to(uniforms.uOpacity, { value: c.op, duration: 1.2, overwrite: true });
+    gsap.to(arcU.uShow, c.s === "globe" ? { value: 1, duration: 1.2, delay: 1.3, overwrite: true } : { value: 0, duration: .4, overwrite: true });
   }
   function intro() {
     gsap.to(uniforms.uMix, { value: 1, duration: 2.8, ease: "power3.inOut" });
     gsap.to(uniforms.uOpacity, { value: SCENES.hero.op, duration: 1.4 });
+    gsap.to(arcU.uShow, { value: 1, duration: 1.5, delay: 2.2 });
   }
 
   const ndc = new THREE.Vector2(9, 9), tmp = new THREE.Vector3();
@@ -1428,6 +1397,7 @@ function initGL() {
     tiltX += ((ndc.x < 2 ? ndc.y : 0) * .25 - tiltX) * .04;
     tiltY += ((ndc.x < 2 ? ndc.x : 0) * .35 - tiltY) * .04;
     pts.rotation.y += dt * (current === "helix" ? .5 : .14);
+    if (arcU.uShow.value > .01) stepArcs(dt);
     group.rotation.x = -tiltX + (current === "globe" ? .25 : 0);
     group.rotation.y = tiltY;
     renderer.render(scene, camera);
@@ -1570,8 +1540,8 @@ function initTilt() {
     el.addEventListener("mouseleave", () => { el.style.transition = "transform .8s cubic-bezier(.22,1,.36,1)"; el.style.transform = ""; setTimeout(() => el.style.transition = "", 800); });
   });
 }
-const SECTIONS = ["hero", "about", "skills", "work", "journey", "certs", "contact"];
-const SECTION_NAMES = ["Home", "Identity", "Arsenal", "Case Files", "Journey", "Credentials", "Handshake"];
+const SECTIONS = ["hero", "about", "skills", "work", "journey", "certs", "graph", "contact"];
+const SECTION_NAMES = ["Home", "Identity", "Arsenal", "Case Files", "Journey", "Credentials", "Link Graph", "Handshake"];
 function initNav() {
   const links = $$(".nav-pill a"), ind = $("#nav-ind");
   const move = a => {
@@ -1811,7 +1781,7 @@ function initForm() {
     st.classList.remove("err");
     if (!name || !email || !msg) { st.classList.add("err"); st.textContent = "✗ all fields required"; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.classList.add("err"); st.textContent = "✗ invalid email address"; return; }
-    const steps = ["› generating session key…", "› encrypting payload (AES-256)…", "› handshake complete — opening mail client ✓"];
+    const steps = ["› validating fields…", "› composing message…", "› opening your mail client ✓"];
     steps.forEach((s, i) => setTimeout(() => { st.textContent = s; }, i * 550));
     setTimeout(() => {
       location.href = `mailto:aadityachaudhari1602@gmail.com?subject=${encodeURIComponent("Portfolio contact from " + name)}&body=${encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")")}`;
@@ -1869,101 +1839,184 @@ function initRootTerm() {
    BOOT
    ================================================================ */
 /* ================================================================
-   TEAM
+   LINK GRAPH — the profile as an entity graph; every node and link comes from the résumé
    ================================================================ */
-const TEAM = [
-  {
-    emoji:"🛡️", name:"Aaditya Chaudhari", handle:"@aaditya",
-    title:"Lead Security Engineer · AI Threat Intel",
-    role:"COMMANDER", accent:"#5ef2ff",
-    tags:["OSINT","LLMs","MITRE ATT&CK","Digital Forensics"],
-    stats:[{n:"M.Tech",l:"Degree"},{n:"8.66",l:"CGPA"},{n:"4+",l:"Projects"}],
-    id:"SUBJECT-0x4A · CLEARED"
-  },
-  {
-    emoji:"🔍", name:"Riya Sharma", handle:"@r.sharma",
-    title:"OSINT Specialist · Dark-Web Intel",
-    role:"ANALYST", accent:"#8b7bff",
-    tags:["OSINT","Maltego","Shodan","Threat Mapping"],
-    stats:[{n:"500+",l:"Sources"},{n:"3yr",l:"Field"},{n:"12",l:"Reports"}],
-    id:"SUBJECT-0x1B · CLEARED"
-  },
-  {
-    emoji:"⚡", name:"Karan Mehta", handle:"@k.mehta",
-    title:"Penetration Tester · Red Team Lead",
-    role:"RED TEAM", accent:"#ff4d6d",
-    tags:["Metasploit","Burp Suite","CVE Research","C2 Ops"],
-    stats:[{n:"80+",l:"Vulns Found"},{n:"15",l:"Engagements"},{n:"CVE-5",l:"Reported"}],
-    id:"SUBJECT-0x2C · CLEARED"
-  },
-  {
-    emoji:"🤖", name:"Priya Nair", handle:"@p.nair",
-    title:"AI Security Researcher · Adversarial ML",
-    role:"RESEARCHER", accent:"#3dffa8",
-    tags:["PyTorch","Adversarial ML","LLM Safety","ATLAS"],
-    stats:[{n:"6",l:"Papers"},{n:"2",l:"Grants"},{n:"3yr",l:"Research"}],
-    id:"SUBJECT-0x3D · CLEARED"
-  },
-  {
-    emoji:"🔐", name:"Dev Kulkarni", handle:"@d.kulkarni",
-    title:"Cryptography Engineer · Zero-Trust Arch",
-    role:"CRYPTOGRAPHER", accent:"#ffc65e",
-    tags:["AES-256","PKI","Zero-Trust","Rust"],
-    stats:[{n:"12",l:"Protocols"},{n:"4",l:"Patents"},{n:"99.9%",l:"Uptime"}],
-    id:"SUBJECT-0x4E · CLEARED"
-  },
-  {
-    emoji:"🕵️", name:"Sneha Patil", handle:"@s.patil",
-    title:"Malware Analyst · Reverse Engineer",
-    role:"FORENSICS", accent:"#d77bff",
-    tags:["IDA Pro","YARA","Ghidra","Memory Forensics"],
-    stats:[{n:"200+",l:"Samples"},{n:"5",l:"APTs Tracked"},{n:"CTF-3",l:"Wins"}],
-    id:"SUBJECT-0x5F · CLEARED"
-  },
-];
-
-function initTeam() {
-  const grid = document.getElementById("team-grid");
-  if (!grid) return;
-  grid.innerHTML = TEAM.map(m => `
-    <article class="team-card" style="--accent-col:${m.accent}">
-      <div class="tc-glow"></div>
-      <div class="tc-links">
-        <a href="#" class="tc-link" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.19c0 4.5 2.87 8.32 6.84 9.67.5.09.68-.22.68-.49v-1.71c-2.78.62-3.37-1.37-3.37-1.37-.45-1.17-1.11-1.48-1.11-1.48-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49C19.13 20.51 22 16.69 22 12.19 22 6.58 17.52 2 12 2z"/></svg>
-        </a>
-        <a href="#" class="tc-link" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
-        </a>
-      </div>
-      <div class="tc-avatar">
-        <span style="line-height:1">${m.emoji}</span>
-        <div class="scan-v"></div>
-      </div>
-      <div class="tc-role-badge">${m.role}</div>
-      <div class="tc-name">${m.name}</div>
-      <div class="tc-title mono">${m.title}</div>
-      <div class="tc-tags">${m.tags.map(t=>`<span class="tc-tag">${t}</span>`).join("")}</div>
-      <div class="tc-stat-row">${m.stats.map(s=>`<div class="tc-stat"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join("")}</div>
-      <div class="tc-id">${m.id}</div>
-    </article>
-  `).join("");
-
-  // reveal on scroll
-  const cards = grid.querySelectorAll(".team-card");
-  cards.forEach((c,i)=>{
-    c.style.opacity="0";c.style.transform="translateY(40px)";
-    const io = new IntersectionObserver(([e])=>{
-      if(e.isIntersecting){
-        setTimeout(()=>{
-          c.style.transition="opacity .7s var(--ease),transform .7s var(--ease)";
-          c.style.opacity="1";c.style.transform="";
-        },i*90);
-        io.disconnect();
-      }
-    },{threshold:.12});
-    io.observe(c);
+function initGraph() {
+  const cv = $("#link-graph"), g = cv.getContext("2d");
+  const COL = { me: "#5ef2ff", project: "#5ef2ff", org: "#b9a8ff", cert: "#3dffa8", tool: "#8b97ad" };
+  const RAD = { me: 36, project: 9, org: 8, cert: 7, tool: 3.5 }, CHARGE = { me: 3, project: 2, org: 1.3, cert: 1.3, tool: 1 };
+  // nodes linked straight to "me" get a home direction (degrees, 0 = right) and distance, so labels never pile up
+  const SHORT = { dw: "Dark-web intel", frs: "Face recognition", osint: "OSINT crawler", mal: "Malware extension" };   // phone-width labels
+  const HOME = { mal: [-125, 180], yh: [-90, 152], frs: [-55, 180], mi: [-22, 128], rt: [8, 128], dw: [40, 185], osint: [140, 185], su: [168, 128], ci: [190, 128], gc: [212, 128] };
+  // [id, type, label, section it jumps to, note shown on hover]
+  const nodes = [
+    ["me", "me", "Aaditya Chaudhari", "about", "Cyber security engineer · Pune"],
+    ["dw", "project", "Dark-web intel platform", "work", "Agentic AI · confidential client engagement"],
+    ["frs", "project", "Face recognition system", "work", "Real-time surveillance with ArcFace"],
+    ["osint", "project", "OSINT web crawler", "work", "Collects and indexes public information at scale"],
+    ["mal", "project", "Malware detection extension", "work", "Chrome extension built on the VirusTotal API"],
+    ["rt", "org", "RTMSSU, Pune", "journey", "M.Tech in Cyber Security · 2025 – 2027"],
+    ["su", "org", "Sandip University", "journey", "B.Tech in Cyber Security & Forensics · 2021 – 2025"],
+    ["yh", "org", "YHills", "journey", "Cyber security intern · 2023"],
+    ["gc", "cert", "Google Cybersecurity", "certs", "Professional Certificate · Coursera"],
+    ["ci", "cert", "Cisco Cybersecurity", "certs", "Certification"],
+    ["mi", "cert", "MITRE ATT&CK & ATLAS", "certs", "Framework proficiency"],
+    ["py", "tool", "Python"], ["pw", "tool", "Playwright"], ["dk", "tool", "Docker"], ["pg", "tool", "PostgreSQL"],
+    ["rd", "tool", "Redis"], ["lx", "tool", "Linux"], ["ol", "tool", "Ollama"], ["oc", "tool", "OpenCV"],
+    ["inf", "tool", "InsightFace"], ["js", "tool", "JavaScript"], ["vt", "tool", "VirusTotal API"],
+  ].map(([id, type, label, to = "skills", note], i) => ({ id, type, label, to, note, i, x: 0, y: 0, vx: 0, vy: 0, born: Infinity, links: [] }));
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const edges = ("me>dw me>frs me>osint me>mal me>rt me>su me>yh me>gc me>ci me>mi rt>dw " +
+    "dw>py dw>pw dw>dk dw>pg dw>rd dw>lx dw>ol osint>py osint>pw osint>dk osint>pg osint>rd osint>lx " +
+    "frs>py frs>oc frs>inf mal>js mal>vt").split(" ").map(e => e.split(">").map(k => byId[k]));
+  edges.forEach(([a, b], i) => {
+    console.assert(a && b, "graph edge " + i + " names an unknown node");
+    a.links.push(b); b.links.push(a);
   });
+  nodes.forEach(n => n.note ||= "Used in: " + n.links.map(l => l.label).join(", "));
+  $("#graph-count").textContent = nodes.length + " entities · " + edges.length + " links";
+  // discovery order: breadth-first from the subject, so the graph resolves outward
+  byId.me.born = 150;
+  for (let q = [byId.me], t = 450; q.length;) {
+    const n = q.shift();
+    for (const m of n.links) if (m.born === Infinity) { m.born = t += 90; m.from = n; q.push(m); }
+  }
+
+  const photo = new Image(); photo.src = "assets/profile.jpg";
+  let W = 0, H = 0, S = 1, cx = 0, cy = 0, start, hot = null, drag = null, px = 0, py = 0, sx = 0, sy = 0, visible = false, running = false;
+
+  function resize() {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    S = Math.max(.62, Math.min(1.2, Math.min(W, H) / 580)); cx = W / 2; cy = H / 2;
+    if (REDUCED) settle();
+  }
+
+  function step(now) {
+    const live = nodes.filter(n => now >= n.born), ax = Math.max(1, Math.min(2.1, W / H * 1.15)), ay = Math.max(1, Math.min(1.3, H / W));
+    for (const n of live) {
+      if (!n.seen) { // appears next to the node that led to it, on the side facing away from the centre
+        const p = n.from || { x: cx, y: cy }, a = HOME[n.id] ? HOME[n.id][0] * Math.PI / 180 : Math.atan2(p.y - cy, p.x - cx) + (n.i % 5 - 2) * .5;
+        n.seen = 1; n.x = p.x + Math.cos(a) * 14; n.y = p.y + Math.sin(a) * 14;
+      }
+      for (const m of live) if (m !== n) {
+        const dx = n.x - m.x, dy = n.y - m.y, d2 = dx * dx + dy * dy + 80, f = 2600 * S * S * CHARGE[n.type] * CHARGE[m.type] / (d2 * Math.sqrt(d2));
+        n.vx += dx * f; n.vy += dy * f;
+      }
+      const h = HOME[n.id];
+      if (h) { // pulled to its home spot, stretched to the canvas shape
+        n.vx += (cx + Math.cos(h[0] * Math.PI / 180) * h[1] * S * ax - n.x) * .07;
+        n.vy += (cy + Math.sin(h[0] * Math.PI / 180) * h[1] * S * ay - n.y) * .07;
+      }
+      if (n.type === "tool") { const d = Math.hypot(n.x - cx, n.y - cy) || 1; n.vx += (n.x - cx) / d * .16; n.vy += (n.y - cy) / d * .16; }   // tools fan outwards
+      n.vx += Math.sin(now / 1900 + n.i * 1.7) * .03; n.vy += Math.cos(now / 2300 + n.i * 2.3) * .03;   // slow drift
+    }
+    for (const [a, b] of edges) if (a.type !== "me" && now >= a.born && now >= b.born) {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, L = (b.type === "tool" ? 88 : 150) * S, f = (d - L) / d * .02;
+      a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+    }
+    for (const n of live) {
+      if (n === drag) { n.x = px; n.y = py; n.vx = n.vy = 0; }
+      else if (n.type === "me") { n.x = cx; n.y = cy; }
+      else {
+        n.x = Math.max(46, Math.min(W - 46, n.x + (n.vx *= .8)));
+        n.y = Math.max(72, Math.min(H - 62, n.y + (n.vy *= .8)));
+      }
+    }
+  }
+
+  function draw(now) {
+    g.clearRect(0, 0, W, H);
+    const near = hot && new Set([hot, ...hot.links]), me = byId.me;
+    if (!REDUCED && now > me.born) for (let j = 0; j < 3; j++) {   // radar pings spreading out from the subject
+      const u = (now / 3600 + j / 3) % 1;
+      g.strokeStyle = "rgba(94,242,255," + (1 - u) * .3 + ")"; g.lineWidth = 1;
+      g.beginPath(); g.arc(me.x, me.y, RAD.me * S + u * Math.min(W, H) * .42, 0, 7); g.stroke();
+    }
+    edges.forEach(([p, c], i) => {
+      const k = Math.min(1, (now - Math.max(p.born, c.born)) / 450);
+      if (k <= 0) return;
+      const on = hot && (p === hot || c === hot), dim = hot && !on;
+      if (c.born < p.born) [p, c] = [c, p];              // grow from the older end
+      g.strokeStyle = on ? "#5ef2ff" : "rgba(140,170,220," + (dim ? .07 : .26) + ")"; g.lineWidth = on ? 1.6 : 1;
+      g.shadowColor = "#5ef2ff"; g.shadowBlur = on ? 14 : 0;
+      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + (c.x - p.x) * k, p.y + (c.y - p.y) * k); g.stroke();
+      if (k === 1 && !dim && !REDUCED) {                 // a packet travelling in towards the subject
+        const u = (now * .00018 + i * .61) % 1;
+        g.globalAlpha = Math.sin(u * Math.PI); g.fillStyle = g.shadowColor = COL[c.type]; g.shadowBlur = 10;
+        g.beginPath(); g.arc(c.x + (p.x - c.x) * u, c.y + (p.y - c.y) * u, 2, 0, 7); g.fill(); g.globalAlpha = 1;
+      }
+    });
+    g.textAlign = "center";
+    for (const n of nodes) {
+      const k = Math.min(1, (now - n.born) / 420);
+      if (k <= 0) continue;
+      const lit = near && near.has(n), r = RAD[n.type] * S * (1 - (1 - k) ** 3) * (n === hot ? 1.25 : 1), { x, y } = n;
+      g.globalAlpha = (near && !lit ? .2 : 1) * k;
+      g.fillStyle = g.strokeStyle = g.shadowColor = COL[n.type]; g.shadowBlur = lit ? 26 : 14; g.lineWidth = 1.5; g.beginPath();
+      if (n.type === "me") {
+        const ring = g.createLinearGradient(x - r, y - r, x + r, y + r); ring.addColorStop(0, "#5ef2ff"); ring.addColorStop(1, "#d77bff");
+        g.strokeStyle = ring; g.lineWidth = 2.5; g.arc(x, y, r + 4, 0, 7); g.stroke(); g.shadowBlur = 0;
+        g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
+        if (photo.naturalWidth) { const w = photo.naturalWidth; g.drawImage(photo, w * .24, photo.naturalHeight * .26, w * .42, w * .42, x - r, y - r, 2 * r, 2 * r); }
+        else { g.fillStyle = "#0c1220"; g.fill(); }
+        g.restore(); g.lineWidth = 1; g.setLineDash([3, 7]); g.lineDashOffset = -now / 60; g.beginPath(); g.arc(x, y, r + 13, 0, 7); g.stroke(); g.setLineDash([]);
+      } else if (n.type === "org") { g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }
+      else if (n.type === "cert") { g.arc(x, y, r, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, r * .4, 0, 7); g.fill(); }
+      else { g.arc(x, y, r, 0, 7); g.fill(); }
+      if (n.id === "dw") { g.strokeStyle = g.shadowColor = "#ffc65e"; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.stroke(); }  // amber ring: confidential
+      g.shadowBlur = 0;
+      const tool = n.type === "tool", small = W < 520;
+      if (n.type === "me" || tool && small && !lit) continue;   // small screens: tool names only on demand
+      // projects are labelled on the side facing the centre, everything else on the side facing out
+      const above = n.type === "project" ? y > cy : y < cy, ly = above ? y - r - 10 : y + r + 18;
+      g.font = (tool || small ? "400 11px" : "500 12.5px") + ' "JetBrains Mono", monospace';
+      const text = small && SHORT[n.id] || n.label;
+      g.lineWidth = 4; g.strokeStyle = "#080d18"; g.strokeText(text, x, ly);   // halo keeps text readable over links
+      g.fillStyle = tool ? COL.tool : "#e8eef9"; g.fillText(text, x, ly);
+    }
+    g.globalAlpha = 1;
+    if (hot && !drag) {
+      g.font = '400 12px "JetBrains Mono", monospace';
+      const tw = g.measureText(hot.note).width + 24, tx = Math.max(8, Math.min(W - tw - 8, hot.x - tw / 2)), ty = hot.y - RAD[hot.type] * S - 52;
+      g.fillStyle = "rgba(7,11,20,.94)"; g.strokeStyle = "rgba(94,242,255,.55)"; g.lineWidth = 1; g.shadowColor = "#5ef2ff"; g.shadowBlur = 16;
+      g.beginPath(); g.roundRect(tx, ty, tw, 30, 8); g.fill(); g.shadowBlur = 0; g.stroke();
+      g.fillStyle = "#e8eef9"; g.textAlign = "left"; g.fillText(hot.note, tx + 12, ty + 19.5);
+    }
+  }
+
+  function frame(t) {
+    if (!visible) { running = false; return; }
+    start ??= t; step(t - start); draw(t - start); requestAnimationFrame(frame);
+  }
+  // reduced motion: no animation, just the finished layout
+  function settle() { nodes.forEach(n => n.born = 0); for (let i = 0; i < 500; i++) step(1e6); draw(1e6); }
+  const poke = () => { if (REDUCED) { step(1e6); draw(1e6); } };
+
+  function pick(e) {
+    const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top;
+    let best = null, bd = Infinity;
+    for (const n of nodes) { const d = Math.hypot(n.x - px, n.y - py) - RAD[n.type] * S; if (n.seen && d < 14 && d < bd) { bd = d; best = n; } }
+    return best;
+  }
+  cv.addEventListener("pointermove", e => { const n = pick(e); if (!drag) hot = n; poke(); });
+  cv.addEventListener("pointerdown", e => { drag = hot = pick(e); sx = px; sy = py; if (drag) cv.setPointerCapture(e.pointerId); });
+  const release = e => {
+    if (drag && e.type === "pointerup" && Math.hypot(px - sx, py - sy) < 6) {
+      const t = document.getElementById(drag.to);
+      if (lenis) lenis.scrollTo(t, { duration: 1.4 }); else t.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+    }
+    drag = null; if (e.pointerType !== "mouse") hot = null; poke();
+  };
+  cv.addEventListener("pointerup", release); cv.addEventListener("pointercancel", release);
+  cv.addEventListener("pointerleave", () => { if (!drag) hot = null; poke(); });
+
+  new ResizeObserver(resize).observe(cv);
+  // the graph starts resolving the first time it scrolls into view, and sleeps while off screen
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !running && !REDUCED) { running = true; requestAnimationFrame(frame); }
+  }, { threshold: .2 }).observe(cv);
 }
 
 render();
@@ -1974,7 +2027,7 @@ initCursor();
 initSpotlight();
 initForm();
 initRootTerm();
-initTeam();
+initGraph();
 if (GSAP_OK) GL = initGL();
 if (!GL) initGlobe();
 initCaseViz();
